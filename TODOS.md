@@ -7741,9 +7741,10 @@ covers DEAD logs; go-forward capture beyond Claude Code is deliberately absent.
   run AFTER the engine's LIMIT, so remote callers can get fewer than `limit`
   rows while world rows exist below the cutoff (push the
   `privatePagesFilterFragment` predicate into the engine reads, or over-fetch);
-  (d) the two unscoped private-visibility probes are slug-only queries
-  with no slug-leading index (`pages_source_slug_key` leads on source_id) —
-  add a `pages(slug)` btree index when (a)-(c) land; (e) `find_anomalies`
+  (d) the two unscoped private-visibility probes are slug-only queries.
+  Fresh schemas include `idx_pages_slug` on `pages(slug)` as of v0.46.30.1;
+  existing installations still need a separately verified index backfill
+  (`pages_source_slug_key` leads on source_id); (e) `find_anomalies`
   baselines (`baseline_mean`/`baseline_stddev`) are computed private-inclusive
   in both engines, so a mixed cohort's baseline discloses aggregate private
   activity volume AND a genuinely-anomalous world spike can be suppressed when
