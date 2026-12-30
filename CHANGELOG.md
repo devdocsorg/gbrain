@@ -2,6 +2,27 @@
 
 All notable changes to GBrain will be documented in this file.
 
+## [0.46.30.2] - 2026-12-30
+
+**Hosts can keep their existing embedding-repair integration when upgrading.**
+
+This fork release preserves the public embedding-repair APIs used by hosts
+that open many brains under one embedder, alongside the fresh-brain page-slug
+index introduced in 0.46.30.1. No production repair or backfill runs on upgrade.
+
+## To take advantage of v0.46.30.2
+
+Upgrade normally. Existing imports of `gbrain/embedding-migration`,
+`gbrain/embedding-dim-check`, and `gbrain/embed-stale` remain available.
+The bounded `embedStaleFacts` drain preserves its existing behavior; callers
+choose when to invoke it. No new setting or migration is required.
+
+### Itemized changes
+
+- Preserve the three embedding-repair package exports from the deployed fork.
+- Preserve the bounded fact-embedding drain and its hermetic regression tests.
+- Pin the public-export guard to the complete 25-export contract.
+
 ## [0.46.30.1] - 2026-12-29
 
 **New brains can look up incoming links without scanning unrelated pages.**

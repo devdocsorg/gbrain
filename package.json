@@ -18,6 +18,9 @@
     "./import-file": "./src/core/import-file.ts",
     "./transcription": "./src/core/transcription.ts",
     "./embedding": "./src/core/embedding.ts",
+    "./embedding-migration": "./src/core/embedding-migration.ts",
+    "./embedding-dim-check": "./src/core/embedding-dim-check.ts",
+    "./embed-stale": "./src/core/embed-stale.ts",
     "./config": "./src/core/config.ts",
     "./markdown": "./src/core/markdown.ts",
     "./backoff": "./src/core/backoff.ts",
@@ -171,7 +174,7 @@
     "bun": ">=1.3.10"
   },
   "license": "MIT",
-  "version": "0.46.30.1",
+  "version": "0.46.30",
   "overrides": {
     "@hono/node-server": "^2.0.5",
     "fast-uri": "^3.1.5",
