@@ -194,6 +194,8 @@ CREATE TRIGGER bump_page_generation_clock_trg
   EXECUTE FUNCTION bump_page_generation_clock_fn();
 
 CREATE INDEX IF NOT EXISTS idx_pages_type ON pages(type);
+-- Backlink counts look up slugs without a source_id predicate.
+CREATE INDEX IF NOT EXISTS idx_pages_slug ON pages (slug);
 CREATE INDEX IF NOT EXISTS idx_pages_frontmatter ON pages USING GIN(frontmatter);
 CREATE INDEX IF NOT EXISTS idx_pages_trgm ON pages USING GIN(title gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS idx_pages_source_id ON pages(source_id);

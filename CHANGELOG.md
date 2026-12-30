@@ -2,6 +2,40 @@
 
 All notable changes to GBrain will be documented in this file.
 
+## [0.46.30.1] - 2026-12-29
+
+**New brains can look up incoming links without scanning unrelated pages.**
+
+Backlink counts help search understand how pages connect. Newly created brains
+now include a lookup index for page names, even when the lookup does not name a
+source. This keeps those lookups from relying on the existing source-first
+index. Page identity and source isolation are unchanged.
+
+### How to use it
+
+Create a brain normally after upgrading. Both Postgres and the embedded database
+receive the index during schema initialization. No setting or restart is needed.
+
+### Things to watch
+
+This release covers new-brain schemas. It does not run a bulk index backfill on
+existing databases, change memory settings, or promise that every slow search is
+fixed. Existing production backfills must be verified separately.
+
+## To take advantage of v0.46.30.1
+
+Upgrade normally, then create new brains using the usual initialization flow.
+Existing brains continue to work without a migration. Operators checking an
+existing Postgres brain can inspect `pg_indexes` for `idx_pages_slug`; this
+release does not automatically backfill it.
+
+### Itemized changes
+
+- Add the nonunique `idx_pages_slug` index on `pages (slug)` to the Postgres and
+  embedded bootstrap schemas.
+- Verify fresh embedded brains receive a valid, ready index and that applying
+  the embedded bootstrap statement twice is safe.
+
 ## [0.46.30.0] - 2026-08-25
 
 Privacy hardening pass: the read-side privacy boundary is now guarded by a
